@@ -44,7 +44,14 @@ class AStarPlanner(Node):
 
     def publish_path(self):
         grid = [[0] * 10 for _ in range(10)]
+
+        # obstacles
         grid[5][5] = 1
+        grid[0][5] = 1
+        grid[5][0] = 1
+        grid[9][5] = 1
+        grid[5][9] = 1
+
         start = (0,0)
         goal = (9,9)
         path = self.astar(grid, start, goal)
